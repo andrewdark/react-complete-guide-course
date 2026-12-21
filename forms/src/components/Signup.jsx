@@ -9,6 +9,8 @@ export default function Signup() {
         jData.acquisition = acquisitionChannel;
 
         console.log("J data: ", jData);
+
+        event.target.reset();
     }
 
 
