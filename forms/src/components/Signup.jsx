@@ -1,6 +1,6 @@
 export default function Signup() {
 
-    const handdleSubmitForm = (event) => {
+    const handleSubmitForm = (event) => {
         event.preventDefault();
         console.log("Hop-hey")
         const fData = new FormData(event.target);
@@ -15,7 +15,7 @@ export default function Signup() {
 
 
     return (
-        <form onSubmit={handdleSubmitForm}>
+        <form onSubmit={handleSubmitForm}>
             <h2>Welcome on board!</h2>
             <p>We just need a little bit of data from you to get you started 🚀</p>
 

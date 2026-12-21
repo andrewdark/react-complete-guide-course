@@ -4,6 +4,7 @@ const INITIAL_VALUES = { email: '', password: '' };
 
 export default function Login() {
   const [values, setValues] = useState(INITIAL_VALUES);
+  const emailIsInvalid = values.email.includes(' ') || !values.email.includes('@') || values.email.length < 6;
 
 
   function handleSubmit(event) {
@@ -31,6 +32,7 @@ export default function Login() {
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
           <input id="email" type="email" name="email" value={values.email} onChange={(event) => handleInput('email', event)} />
+          <div className='control-error'>{emailIsInvalid && <p>OLOLO!</p>}</div>
         </div>
 
         <div className="control no-margin">
