@@ -1,10 +1,13 @@
 import { useState } from 'react';
 
 const INITIAL_VALUES = { email: '', password: '' };
+const INITIAL_DID_EDIT = { email: false, password: false };
 
 export default function Login() {
   const [values, setValues] = useState(INITIAL_VALUES);
-  const emailIsInvalid = values.email.includes(' ') || !values.email.includes('@') || values.email.length < 6;
+  const [didEdit, setDidEdit] = useState(INITIAL_DID_EDIT);
+
+  const emailIsInvalid = didEdit.email && (values.email.includes(' ') || !values.email.includes('@') || values.email.length < 6);
 
 
   function handleSubmit(event) {
@@ -15,6 +18,7 @@ export default function Login() {
 
   function handleReset() {
     setValues(INITIAL_VALUES);
+    setDidEdit(INITIAL_DID_EDIT);
   }
 
   function handleInput(identifier, event) {
@@ -22,6 +26,18 @@ export default function Login() {
     console.log("INPUT: ", `{ ${[identifier]} : ${curval} }`);
     setValues((prevState) => ({ ...prevState, [identifier]: curval }));
 
+    setDidEdit((prevEdit) => ({
+      ...prevEdit,
+      [identifier]: false,
+    }));
+
+  }
+
+  function handleInputBlur(identifier) {
+    setDidEdit((prevEdit) => ({
+      ...prevEdit,
+      [identifier]: true,
+    }));
   }
 
   return (
@@ -31,7 +47,7 @@ export default function Login() {
       <div className="control-row">
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
-          <input id="email" type="email" name="email" value={values.email} onChange={(event) => handleInput('email', event)} />
+          <input id="email" type="email" name="email" value={values.email} onBlur={() => handleInputBlur('email')} onChange={(event) => handleInput('email', event)} />
           <div className='control-error'>{emailIsInvalid && <p>OLOLO!</p>}</div>
         </div>
 
