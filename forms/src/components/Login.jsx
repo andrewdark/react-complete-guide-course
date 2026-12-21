@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Input from './Input';
 
 const INITIAL_VALUES = { email: '', password: '' };
 const INITIAL_DID_EDIT = { email: false, password: false };
@@ -8,7 +9,7 @@ export default function Login() {
   const [didEdit, setDidEdit] = useState(INITIAL_DID_EDIT);
 
   let emailIsInvalid = didEdit.email && (values.email.includes(' ') || !values.email.includes('@') || values.email.length < 6);
-
+  const passwordIsInvalid = didEdit.password && values.password.trim().length < 6;
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -29,7 +30,7 @@ export default function Login() {
     setDidEdit(INITIAL_DID_EDIT);
   }
 
-  function handleInput(identifier, event) {
+  function handleInputChange(identifier, event) {
     const curval = event.target.value;
     // console.log("INPUT: ", `{ ${[identifier]} : ${curval} }`);
     setValues((prevState) => ({ ...prevState, [identifier]: curval }));
@@ -55,14 +56,22 @@ export default function Login() {
       <div className="control-row">
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
-          <input id="email" type="email" name="email" value={values.email} onBlur={() => handleInputBlur('email')} onChange={(event) => handleInput('email', event)} required minLength={6} />
+          <input id="email" type="email" name="email" value={values.email} onBlur={() => handleInputBlur('email')} onChange={(event) => handleInputChange('email', event)} required minLength={6} />
           <div className='control-error'>{emailIsInvalid && <p>OLOLO!</p>}</div>
         </div>
 
-        <div className="control no-margin">
-          <label htmlFor="password">Password</label>
-          <input id="password" type="password" name="password" value={values.password} onChange={(event) => handleInput('password', event)} required minLength={6} />
-        </div>
+        <Input
+          label="Password"
+          id="password"
+          type="password"
+          name="password"
+          onChange={(event) =>
+            handleInputChange('password', event)
+          }
+          onBlur={() => handleInputBlur('password')}
+          value={values.password}
+          error={passwordIsInvalid && 'Please enter a valid password!'}
+        />
       </div>
 
       <p className="form-actions">
