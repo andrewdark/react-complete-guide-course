@@ -7,13 +7,21 @@ export default function Login() {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [didEdit, setDidEdit] = useState(INITIAL_DID_EDIT);
 
-  const emailIsInvalid = didEdit.email && (values.email.includes(' ') || !values.email.includes('@') || values.email.length < 6);
+  let emailIsInvalid = didEdit.email && (values.email.includes(' ') || !values.email.includes('@') || values.email.length < 6);
 
 
   function handleSubmit(event) {
     event.preventDefault();
+
+    emailIsInvalid = values.email.includes(' ') || !values.email.includes('@') || values.email.length < 6;
+    if (emailIsInvalid) {
+      handleInputBlur('email');
+      console.log("Validation failed: ", emailIsInvalid);
+      return;
+    }
+
     console.log("SEND: ", values);
-    setValues(INITIAL_VALUES);
+    handleReset();
   }
 
   function handleReset() {
