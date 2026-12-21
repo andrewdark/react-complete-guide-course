@@ -1,15 +1,23 @@
+import { useState } from 'react';
+
 export default function Signup() {
+    const [passwordsAreNotEqual, setPasswordsAreNotEqual] = useState(false);
 
     const handleSubmitForm = (event) => {
         event.preventDefault();
-        console.log("Hop-hey")
         const fData = new FormData(event.target);
         const jData = Object.fromEntries(fData.entries());
         const acquisitionChannel = fData.getAll('acquisition');
         jData.acquisition = acquisitionChannel;
 
-        console.log("J data: ", jData);
+        if (jData.password !== jData['confirm-password']) {
+            setPasswordsAreNotEqual(true);
+            console.log("Hop-hey have Error-they");
+            return;
+        }
 
+        console.log("J data: ", jData);
+        setPasswordsAreNotEqual(false);
         event.target.reset();
     }
 
@@ -37,6 +45,9 @@ export default function Signup() {
                         type="password"
                         name="confirm-password"
                     />
+                    <div className="control-error">
+                        {passwordsAreNotEqual && <p>Passwords must match.</p>}
+                    </div>
                 </div>
             </div>
 
@@ -95,7 +106,7 @@ export default function Signup() {
 
             <div className="control">
                 <label htmlFor="terms-and-conditions">
-                    <input type="checkbox" id="terms-and-conditions" name="terms" />I
+                    <input type="checkbox" id="terms-and-conditions" name="terms" required />I
                     agree to the terms and conditions
                 </label>
             </div>

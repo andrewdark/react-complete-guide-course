@@ -31,7 +31,7 @@ export default function Login() {
 
   function handleInput(identifier, event) {
     const curval = event.target.value;
-    console.log("INPUT: ", `{ ${[identifier]} : ${curval} }`);
+    // console.log("INPUT: ", `{ ${[identifier]} : ${curval} }`);
     setValues((prevState) => ({ ...prevState, [identifier]: curval }));
 
     setDidEdit((prevEdit) => ({
@@ -55,13 +55,13 @@ export default function Login() {
       <div className="control-row">
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
-          <input id="email" type="email" name="email" value={values.email} onBlur={() => handleInputBlur('email')} onChange={(event) => handleInput('email', event)} />
+          <input id="email" type="email" name="email" value={values.email} onBlur={() => handleInputBlur('email')} onChange={(event) => handleInput('email', event)} required minLength={6} />
           <div className='control-error'>{emailIsInvalid && <p>OLOLO!</p>}</div>
         </div>
 
         <div className="control no-margin">
           <label htmlFor="password">Password</label>
-          <input id="password" type="password" name="password" value={values.password} onChange={(event) => handleInput('password', event)} />
+          <input id="password" type="password" name="password" value={values.password} onChange={(event) => handleInput('password', event)} required minLength={6} />
         </div>
       </div>
 
