@@ -1,6 +1,12 @@
 export default function Signup() {
+
+  const signupAction = (formData) => {
+    const email = formData.get('email'); // becouse  name="email" 
+    console.log("email: ", email);
+  }
+
   return (
-    <form>
+    <form action={signupAction}>
       <h2>Welcome on board!</h2>
       <p>We just need a little bit of data from you to get you started 🚀</p>
 
