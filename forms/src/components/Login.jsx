@@ -1,52 +1,39 @@
 import { useState } from 'react';
 import Input from './Input';
+import { isEmail, isNotEmpty, hasMinLength } from '../util/validation.js';
+import { useInput } from '../hooks/useInput';
 
-const INITIAL_VALUES = { email: '', password: '' };
-const INITIAL_DID_EDIT = { email: false, password: false };
 
 export default function Login() {
-  const [values, setValues] = useState(INITIAL_VALUES);
-  const [didEdit, setDidEdit] = useState(INITIAL_DID_EDIT);
+  const { value: emailValue,
+    handleInputChange: handleEmailChange,
+    handleInputBlur: handleEmailBlur,
+    hasError: emailHasError,
+    reset: emailReset
+  } = useInput('', (value) => isEmail(value) && isNotEmpty(value));
 
-  let emailIsInvalid = didEdit.email && (values.email.includes(' ') || !values.email.includes('@') || values.email.length < 6);
-  const passwordIsInvalid = didEdit.password && values.password.trim().length < 6;
+  const {
+    value: passwordValue,
+    handleInputChange: handlePasswordChange,
+    handleInputBlur: handlePasswordBlur,
+    hasError: passwordHasError,
+    reset: passwordReset
+  } = useInput('', (value) => hasMinLength(value, 6));
 
   function handleSubmit(event) {
     event.preventDefault();
 
-    emailIsInvalid = values.email.includes(' ') || !values.email.includes('@') || values.email.length < 6;
-    if (emailIsInvalid) {
-      handleInputBlur('email');
-      console.log("Validation failed: ", emailIsInvalid);
+    if (emailHasError || passwordHasError) {
       return;
     }
 
-    console.log("SEND: ", values);
+    console.log(emailValue, passwordValue);
     handleReset();
   }
 
   function handleReset() {
-    setValues(INITIAL_VALUES);
-    setDidEdit(INITIAL_DID_EDIT);
-  }
-
-  function handleInputChange(identifier, event) {
-    const curval = event.target.value;
-    // console.log("INPUT: ", `{ ${[identifier]} : ${curval} }`);
-    setValues((prevState) => ({ ...prevState, [identifier]: curval }));
-
-    setDidEdit((prevEdit) => ({
-      ...prevEdit,
-      [identifier]: false,
-    }));
-
-  }
-
-  function handleInputBlur(identifier) {
-    setDidEdit((prevEdit) => ({
-      ...prevEdit,
-      [identifier]: true,
-    }));
+    emailReset();
+    passwordReset();
   }
 
   return (
@@ -54,23 +41,23 @@ export default function Login() {
       <h2>Login</h2>
 
       <div className="control-row">
-        <div className="control no-margin">
-          <label htmlFor="email">Email</label>
-          <input id="email" type="email" name="email" value={values.email} onBlur={() => handleInputBlur('email')} onChange={(event) => handleInputChange('email', event)} required minLength={6} />
-          <div className='control-error'>{emailIsInvalid && <p>OLOLO!</p>}</div>
-        </div>
+        <Input id="email" type="email" name="email"
+          label="Email"
+          value={emailValue}
+          onBlur={handleEmailBlur}
+          onChange={handleEmailChange}
+          error={emailHasError && 'Please enter a valid email!'}
+          required />
 
         <Input
           label="Password"
           id="password"
           type="password"
           name="password"
-          onChange={(event) =>
-            handleInputChange('password', event)
-          }
-          onBlur={() => handleInputBlur('password')}
-          value={values.password}
-          error={passwordIsInvalid && 'Please enter a valid password!'}
+          onChange={handlePasswordChange}
+          onBlur={handlePasswordBlur}
+          value={passwordValue}
+          error={passwordHasError && 'Please enter a valid password!'}
         />
       </div>
 
