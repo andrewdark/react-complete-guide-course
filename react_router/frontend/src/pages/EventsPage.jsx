@@ -19,6 +19,13 @@ export async function loader() {
         throw new Response(JSON.stringify({ message: 'Could not fetch events.' }), {
             status: response.status,
         });
+        //import { json } from 'react-router-dom';
+        // throw json(
+        //   { message: 'Could not fetch events.' },
+        //   {
+        //     status: 500,
+        //   }
+        // );
     } else {
         return response;
     }
