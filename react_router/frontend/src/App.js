@@ -27,11 +27,14 @@ import NewEventPage from './pages/NewEventPage';
 import EditEventPage from './pages/EditEventPage';
 import Root from './pages/Root';
 import EventsRoot from './pages/EventsRoot';
+import ErrorPage from './pages/ErrorPage';
 
 const router = createBrowserRouter([
   {
 
-    path: '/', element: <Root />, children: [
+    path: '/', element: <Root />,
+    errorElement: <ErrorPage />,
+    children: [
       { index: true, element: <HomePage /> },
       {
         path: 'events', element: <EventsRoot />, children: [
