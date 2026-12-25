@@ -1,11 +1,1 @@
-{
-  "events": [
-    {
-      "id": "e1",
-      "title": "A dummy event",
-      "date": "2023-02-22",
-      "image": "https://blog.hubspot.de/hubfs/Germany/Blog_images/Optimize_Marketing%20Events%20DACH%202021.jpg",
-      "description": "Join this amazing event and connect with fellow developers."
-    }
-  ]
-}
+{"events":[{"title":"dfasdfas","image":"https://blog.hubspot.de/hubfs/Germany/Blog_images/Optimize_Marketing%20Events%20DACH%202021.jpg","date":"2026-12-25","description":"asd","id":"23d59911-81ea-4750-b7a1-35abab82533d"},{"title":"eda","image":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdu5w9m4hKfTGJ4SWu-C45P8JV2-EGJBT9cISyUYHNjg&s=10","date":"2026-12-25","description":"aedasd","id":"8235e828-16ce-47c7-a304-4b2fdd2a3f46"},{"title":"eva","image":"https://www.google.com/imgres?q=eva&imgurl=https%3A%2F%2Fwww.riviera.com.ua%2Fwp-content%2Fuploads%2F2019%2F12%2Feva.jpg&imgrefurl=https%3A%2F%2Fwww.riviera.com.ua%2Feva%2F&docid=eLyUnD0QK5f7pM&tbnid=kqYTZBUOhbQQeM&vet=12ahUKEwj-jb2nwu6YAxVIKBAIHVy9Js4QnPAOegQIKRAA..i&w=640&h=640&hcb=2&ved=2ahUKEwj-jb2nwu6YAxVIKBAIHVy9Js4QnPAOegQIKRAA","date":"2026-12-26","description":"eva","id":"6bcb87a6-f6eb-40e9-8714-278647aeb6d0"},{"id":"e1","title":"A dummy event","date":"2023-02-22","image":"https://blog.hubspot.de/hubfs/Germany/Blog_images/Optimize_Marketing%20Events%20DACH%202021.jpg","description":"Join this amazing event and connect with fellow developers."}]}
