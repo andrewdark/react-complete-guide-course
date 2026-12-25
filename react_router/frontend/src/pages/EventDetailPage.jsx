@@ -1,8 +1,16 @@
-const EventDetailPage = () => {
+import { useParams } from 'react-router-dom';
 
-    return (<h1>
-        EventDetailPage
-    </h1>);
+const EventDetailPage = () => {
+    const params = useParams();
+
+    return (
+        <>
+            <h1>
+                EventDetailPage
+            </h1>
+            <p>Ivent ID: {params.eventId}</p>
+        </>
+    );
 }
 
 export default EventDetailPage;
