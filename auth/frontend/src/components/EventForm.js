@@ -6,6 +6,7 @@ import {
   json,
   redirect
 } from 'react-router-dom';
+import { getAuthToken } from '../util/auth';
 
 import classes from './EventForm.module.css';
 
@@ -85,6 +86,8 @@ export default EventForm;
 
 export async function action({ request, params }) {
   const method = request.method;
+  const token = getAuthToken();
+
   const data = await request.formData();
 
   const eventData = {
@@ -105,6 +108,7 @@ export async function action({ request, params }) {
     method: method,
     headers: {
       'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
     },
     body: JSON.stringify(eventData),
   });
