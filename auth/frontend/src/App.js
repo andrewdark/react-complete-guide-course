@@ -75,14 +75,11 @@ const router = createBrowserRouter([
       },
     ],
   }
-]
-  ,
-  {
-    future: {
-      v7_startTransition: true,
-    },
-  }
-);
+], {
+  future: {
+    v7_fetcherPersist: true,
+  },
+});
 
 function App() {
   return <RouterProvider router={router} />;
